@@ -1,0 +1,21 @@
+#!/bin/bash
+# =============================================
+# Script para habilitar modo TRUNK vÃƒÂ­a DTP (Yersinia)
+# Perfecto para tu topologÃƒÂ­a (Switch Spoofing / VLAN Hopping)
+# =============================================
+
+clear
+echo "=========================================="
+echo "     DTP TRUNK ATTACK - Yersinia"
+echo "=========================================="
+echo ""
+
+# Detectar interfaces disponibles
+echo "Interfaces disponibles:"
+ip -br link show | grep -v "lo"
+echo ""
+
+read -p "Ingresa la interfaz a usar (ej: eth0): " iface
+
+# Verificar que la interfaz exista
+if ! ip link show "$iface" > /dev/null 2>&1; then
